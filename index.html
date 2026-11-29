@@ -256,6 +256,9 @@
 
     function deleteGen(i) {
       let name = gens[i].name;
+      if (confirm("delete " + name + "?") === false) {
+        return;
+      };
       gens.splice(i, 1);
       localStorage.setItem("pmTable", JSON.stringify(gens));
       //gens-কে text বানাও, আর localStorage-এ pmTable নামে রেখে দাও
