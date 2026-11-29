@@ -26,6 +26,7 @@
     <input id="nextBox" type="number" placeholder="Next PM hr">
     <input id="pendingBox" placeholder="Pending items">
     <input id="siteBox" placeholder="Site">
+    <input id="newNameBox" placeholder="New name">
   </div>
 
   <div> <!-- 2 (generator-এর কাজ) -->
@@ -36,6 +37,7 @@
     <button onclick="pmDone()">PM done</button>
     <button onclick="clearPending()">Clear Pending</button>
     <button onclick="changeSite()">Change Site</button>
+    <button onclick="renameGen()">Rename</button>
   </div>
 
   <div> <!-- 3 (filter) -->
@@ -217,6 +219,7 @@
       };
       gens.push(newGen);
       localStorage.setItem("pmTable", JSON.stringify(gens));
+      //gens-কে text বানাও, আর localStorage-এ pmTable নামে রেখে দাও
       showTable();
       document.getElementById("msg").textContent = name + " added";
       document.getElementById("nameBox").value = "";
@@ -242,6 +245,7 @@
         if (name === gens[i].name) {
           gens[i].runningHr = Number(document.getElementById("runBox").value);
           localStorage.setItem("pmTable", JSON.stringify(gens));
+          //gens-কে text বানাও, আর localStorage-এ pmTable নামে রেখে দাও
           showTable();
           document.getElementById("msg").textContent = name + " updated";
           return;
@@ -254,6 +258,7 @@
       let name = gens[i].name;
       gens.splice(i, 1);
       localStorage.setItem("pmTable", JSON.stringify(gens));
+      //gens-কে text বানাও, আর localStorage-এ pmTable নামে রেখে দাও
       showTable();
       document.getElementById("msg").textContent = name + " deleted";
     };//deleteGen()
@@ -296,6 +301,7 @@
         if (name === gens[i].name) {
           gens[i].pending = document.getElementById("pendingBox").value;
           localStorage.setItem("pmTable", JSON.stringify(gens));
+          //gens-কে text বানাও, আর localStorage-এ pmTable নামে রেখে দাও
           showTable();
           document.getElementById("msg").textContent = name + " pending saved";
           document.getElementById("nameBox").value = "";
@@ -330,6 +336,7 @@
             gens[i].pmCount = gens[i].pmCount + 1;
           };
           localStorage.setItem("pmTable", JSON.stringify(gens));
+          //gens-কে text বানাও, আর localStorage-এ pmTable নামে রেখে দাও
           showTable();
           document.getElementById("msg").textContent = name + " PM done, next PM at " + gens[i].nextPmHr;
           document.getElementById("nameBox").value = "";
@@ -350,6 +357,7 @@
         if (name === gens[i].name) {
           gens[i].pending = "";
           localStorage.setItem("pmTable", JSON.stringify(gens));
+          //gens-কে text বানাও, আর localStorage-এ pmTable নামে রেখে দাও
           showTable();
           document.getElementById("msg").textContent = name + " pending cleared";
           document.getElementById("nameBox").value = "";
@@ -363,6 +371,7 @@
       let name = gens[i].name;
       gens[i].pending = "";
       localStorage.setItem("pmTable", JSON.stringify(gens));
+      //gens-কে text বানাও, আর localStorage-এ pmTable নামে রেখে দাও
       showTable();
       document.getElementById("msg").textContent = name + " pending cleared";
     };//clearRow()
@@ -486,6 +495,7 @@
         if (gens[i].name === name) {
           gens[i].site = site;
           localStorage.setItem("pmTable", JSON.stringify(gens));
+          //gens-কে text বানাও, আর localStorage-এ pmTable নামে রেখে দাও
           showTable();
           document.getElementById("msg").textContent = name + " site: " + site;
           document.getElementById("nameBox").value = "";
@@ -496,6 +506,36 @@
       document.getElementById("msg").textContent = "Not found";
     };
     //changeSite()
+    function renameGen() {
+      let name = document.getElementById("nameBox").value.toUpperCase();
+      let newName = document.getElementById("newNameBox").value.toUpperCase();
+      if (name === "") {
+        document.getElementById("msg").textContent = "Write generator name";
+        return;
+      };
+      if (name === "") {
+        document.getElementById("msg").textContent = "Write new name";
+        return;
+      };
+      for (let i = 0; i < gens.length; i++) {
+        if (newName === gens[i].name) {
+          document.getElementById("msg").textContent = newName + " already in list";
+          return;
+        };
+      }//for
+      for (let i = 0; i < gens.length; i++) {
+        if (gens[i].name === name) {
+          gens[i].name = newName;
+          localStorage.setItem("pmTable", JSON.stringify(gens));
+          showTable();
+          document.getElementById("msg").textContent = name + " renamed to " + newName;
+          document.getElementById("nameBox").value = "";
+          document.getElementById("newNameBox").value = "";
+          return;
+        };
+        document.getElementById("msg").textContent = "Not found";
+      };//for
+    };//renameGen()
 
     function setHrPerDay() {
       let hrDay = document.getElementById("hrDayBox").value;
@@ -509,6 +549,7 @@
       };
       hrPerDay = Number(hrDay);
       localStorage.setItem("hrPerDay", JSON.stringify(hrPerDay));
+      //gens-কে text বানাও, আর localStorage-এ pmTable নামে রেখে দাও
       showTable();
       document.getElementById("msg").textContent = "Hr per day set to " + hrPerDay;
       document.getElementById("hrDayBox").value = "";
