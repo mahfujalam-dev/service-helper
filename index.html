@@ -33,6 +33,7 @@
     <button onclick="addGen()">Add</button>
     <button onclick="updateGen()">Update</button>
     <button onclick="findGen()">Find</button>
+    <button onclick="searchGen()">Search</button>
     <button onclick="savePending()">Save pending</button>
     <button onclick="pmDone()">PM done</button>
     <button onclick="clearPending()">Clear Pending</button>
@@ -288,6 +289,27 @@
       };// for
       document.getElementById("msg").textContent = "Not found";
     };//findGen()
+
+    function searchGen() {
+      let text = document.getElementById("nameBox").value.toUpperCase();
+      if (text === "") {
+        document.getElementById("msg").textContent = "Write part of name";
+        return;
+      };
+      let count = 0;
+      let list = "";
+      for (let i = 0; i < gens.length; i++) {
+        if (gens[i].name.includes(text)) {
+          count = count + 1;
+          list = list + gens[i].name + " ";
+        };
+      };//for
+      if (count === 0) {
+        document.getElementById("msg").textContent = "No match for " + text;
+        return;
+      };
+      document.getElementById("msg").textContent = "Found " + count + ": " + list;
+    };//searchGen()
 
     function savePending() {
       let name = document.getElementById("nameBox").value.toUpperCase();
