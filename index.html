@@ -45,6 +45,7 @@
     <button onclick="showUrgentGen()">Show urgent</button>
     <button onclick="showOverGen()">Show Over</button>
     <button onclick="showAllGen()">Show all</button>
+    <button onclick="sortUrgent()">Sort urgent</button>
     <button onclick="showSiteGen()">Show site</button>
   </div>
 
@@ -601,6 +602,17 @@
       showTable();
       document.getElementById("msg").textContent = "Showing all";
     };//showAllGen()
+
+    function sortUrgent() {
+      gens.sort(function (a, b) {
+        let leftA = a.nextPmHr - a.runningHr;
+        let leftB = b.nextPmHr - b.runningHr;
+        return leftA - leftB;
+      });
+      localStorage.setItem("pmTable", JSON.stringify(gens));
+      showTable();
+      document.getElementById("msg").textContent = "Sorted: urgent first";
+    };//sortUrgent()
 
     function showSiteGen() {
       let siteName = document.getElementById("siteBox").value;
