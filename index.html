@@ -31,12 +31,24 @@
     input {
       width: 120px;
     }
+
+    .row {
+      border: 1px solid #ccc;
+      padding: 6px;
+      border-radius: 6px;
+    }
+
+    .row b {
+      display: inline-block;
+      width: 90px;
+    }
   </style>
 </head>
 
 <body>
   <h1>Service Helper</h1>
   <div> <!-- 1 (box): 5টা box -->
+    <b>Boxes</b>
     <input id="nameBox" placeholder="Generator name">
     <input id="runBox" type="number" placeholder="Running hr">
     <input id="nextBox" type="number" placeholder="Next PM hr">
@@ -46,6 +58,7 @@
   </div>
 
   <div> <!-- 2 (generator-এর কাজ) -->
+    <b>Generator</b>
     <button onclick="addGen()">Add</button>
     <button onclick="updateGen()">Update</button>
     <button onclick="findGen()">Find</button>
@@ -59,6 +72,7 @@
   </div>
 
   <div> <!-- 3 (filter) -->
+    <b>filter</b>
     <button onclick="showUrgentGen()">Show urgent</button>
     <button onclick="showOverGen()">Show Over</button>
     <button onclick="showAllGen()">Show all</button>
@@ -67,6 +81,7 @@
   </div>
 
   <div> <!-- 4 (report) -->
+    <b>Report</b>
     <button onclick="urgentParts()">Urgent parts</button>
     <button onclick="siteSummary()">Site summary</button>
     <button onclick="nextJob()">Next Job</button>
@@ -75,6 +90,7 @@
   </div>
 
   <div> <!-- 5 (setting) -->
+    <b>Setting</b>
     <input id="hrDayBox" type="number" placeholder="Hr per day">
     <button onclick="setHrPerDay()">Set hr/day</button>
   </div>
