@@ -71,6 +71,7 @@
     <button onclick="siteSummary()">Site summary</button>
     <button onclick="nextJob()">Next Job</button>
     <button onclick="pendingList()">Pending List</button>
+    <button onclick="mostPm()">Most PMs</button>
   </div>
 
   <div> <!-- 5 (setting) -->
@@ -521,6 +522,26 @@
       document.getElementById("msg").textContent = "Pending ( " + count + " ): " + list;
     };
     //pendingList()
+
+    function mostPm() {
+      let bestI = 0;
+      let bestCount = 0;
+      for (let i = 0; i < gens.length; i++) {
+        let count = gens[i].pmCount;
+        if (count === undefined) {
+          count = 0;
+        };
+        if (count > bestCount) {
+          bestCount = count;
+          bestI = i;
+        };
+      };//for
+      if (bestCount === 0) {
+        document.getElementById("msg").textContent = "No PM done yet";
+        return;
+      };
+      document.getElementById("msg").textContent = "Most PMs: " + gens[bestI].name + " (" + bestCount + ")";
+    }//mostPm()
 
     //changeSite()
     function changeSite() {
