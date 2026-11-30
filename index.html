@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
+  <title>Service Helper</title>
 
   <style>
     div {
@@ -55,6 +55,7 @@
     <button onclick="clearPending()">Clear Pending</button>
     <button onclick="changeSite()">Change Site</button>
     <button onclick="renameGen()">Rename</button>
+    <button onclick="clearBoxes()">Clear boxes</button>
   </div>
 
   <div> <!-- 3 (filter) -->
@@ -579,6 +580,16 @@
       document.getElementById("msg").textContent = "Not found";
     };//renameGen()
 
+    function clearBoxes() {
+      let name = document.getElementById("nameBox").value = "";
+      let runningHr = document.getElementById("runBox").value = "";
+      let nextPmHr = document.getElementById("nextBox").value = "";
+      let pending = document.getElementById("pendingBox").value = "";
+      let site = document.getElementById("siteBox").value = "";
+      let newName = document.getElementById("newNameBox").value = "";
+      document.getElementById("msg").textContent = "Boxes cleared";
+    };//clearBoxes()
+
     function setHrPerDay() {
       let hrDay = document.getElementById("hrDayBox").value;
       if (hrDay === "") {
@@ -591,7 +602,6 @@
       };
       hrPerDay = Number(hrDay);
       localStorage.setItem("hrPerDay", JSON.stringify(hrPerDay));
-      //gens-কে text বানাও, আর localStorage-এ pmTable নামে রেখে দাও
       showTable();
       document.getElementById("msg").textContent = "Hr per day set to " + hrPerDay;
       document.getElementById("hrDayBox").value = "";
