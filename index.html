@@ -90,6 +90,7 @@
     <button onclick="pendingList()">Pending List</button>
     <button onclick="mostPm()">Most PMs</button>
     <button onclick="noPmList()">No PM yet</button>
+    <button onclick="siteUrgent()">Site urgent</button>
   </div>
 
   <div class="row"> <!-- 5 (setting) -->
@@ -581,6 +582,28 @@
       };
       document.getElementById("msg").textContent = "No PM yet (" + count + "): " + list;
     };//noPmList()
+
+    function siteUrgent() {
+      let site = document.getElementById("siteBox").value;
+      if (site === "") {
+        document.getElementById("msg").textContent = "Write site name";
+        return;
+      };
+      let count = 0;
+      let list = "";
+      for (let i = 0; i < gens.length; i++) {
+        let hrLeft = gens[i].nextPmHr - gens[i].runningHr;
+        if (gens[i].site === site && hrLeft <= 50) {
+          count = count + 1;
+          list = list + gens[i].name + " ";
+        };
+      };//for
+      if (count === 0) {
+        document.getElementById("msg").textContent = "No urgent at " + site;
+        return;
+      };
+      document.getElementById("msg").textContent = "Urgent at " + site + " (" + count + "): " + list;
+    };//siteUrgent()
 
     //changeSite()
     function changeSite() {
