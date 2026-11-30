@@ -47,7 +47,7 @@
 
 <body>
   <h1>Service Helper</h1>
-  <div> <!-- 1 (box): 5টা box -->
+  <div class="row"> <!-- 1 (box): 5টা box -->
     <b>Boxes</b>
     <input id="nameBox" placeholder="Generator name">
     <input id="runBox" type="number" placeholder="Running hr">
@@ -57,7 +57,7 @@
     <input id="newNameBox" placeholder="New name">
   </div>
 
-  <div> <!-- 2 (generator-এর কাজ) -->
+  <div class="row"> <!-- 2 (generator-এর কাজ) -->
     <b>Generator</b>
     <button onclick="addGen()">Add</button>
     <button onclick="updateGen()">Update</button>
@@ -71,7 +71,7 @@
     <button onclick="clearBoxes()">Clear boxes</button>
   </div>
 
-  <div> <!-- 3 (filter) -->
+  <div class="row"> <!-- 3 (filter) -->
     <b>filter</b>
     <button onclick="showUrgentGen()">Show urgent</button>
     <button onclick="showOverGen()">Show Over</button>
@@ -80,7 +80,7 @@
     <button onclick="showSiteGen()">Show site</button>
   </div>
 
-  <div> <!-- 4 (report) -->
+  <div class="row"> <!-- 4 (report) -->
     <b>Report</b>
     <button onclick="urgentParts()">Urgent parts</button>
     <button onclick="siteSummary()">Site summary</button>
@@ -89,7 +89,7 @@
     <button onclick="mostPm()">Most PMs</button>
   </div>
 
-  <div> <!-- 5 (setting) -->
+  <div class="row"> <!-- 5 (setting) -->
     <b>Setting</b>
     <input id="hrDayBox" type="number" placeholder="Hr per day">
     <button onclick="setHrPerDay()">Set hr/day</button>
