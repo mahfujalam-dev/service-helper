@@ -46,7 +46,9 @@
 </head>
 
 <body>
+
   <h1>Service Helper</h1>
+
   <div class="row"> <!-- 1 (box): 5টা box -->
     <b>Boxes</b>
     <input id="nameBox" placeholder="Generator name">
@@ -72,7 +74,7 @@
   </div>
 
   <div class="row"> <!-- 3 (filter) -->
-    <b>filter</b>
+    <b>Filter</b>
     <button onclick="showUrgentGen()">Show urgent</button>
     <button onclick="showOverGen()">Show Over</button>
     <button onclick="showAllGen()">Show all</button>
@@ -87,6 +89,7 @@
     <button onclick="nextJob()">Next Job</button>
     <button onclick="pendingList()">Pending List</button>
     <button onclick="mostPm()">Most PMs</button>
+    <button onclick="noPmList()">No PM yet</button>
   </div>
 
   <div class="row"> <!-- 5 (setting) -->
@@ -558,6 +561,26 @@
       };
       document.getElementById("msg").textContent = "Most PMs: " + gens[bestI].name + " (" + bestCount + ")";
     }//mostPm()
+
+    function noPmList() {
+      let count = 0;
+      let list = "";
+      for (let i = 0; i < gens.length; i++) {
+        let pm = gens[i].pmCount;
+        if (pm === undefined) {
+          pm = 0;
+        };
+        if (pm === 0) {
+          count = count + 1;
+          list = list + gens[i].name + " ";
+        };
+      };//for
+      if (count === 0) {
+        document.getElementById("msg").textContent = "All gens have PM";
+        return;
+      };
+      document.getElementById("msg").textContent = "No PM yet (" + count + "): " + list;
+    };//noPmList()
 
     //changeSite()
     function changeSite() {
