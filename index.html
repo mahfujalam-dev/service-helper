@@ -555,7 +555,7 @@
         document.getElementById("msg").textContent = "Write generator name";
         return;
       };
-      if (name === "") {
+      if (newName === "") {
         document.getElementById("msg").textContent = "Write new name";
         return;
       };
@@ -575,8 +575,8 @@
           document.getElementById("newNameBox").value = "";
           return;
         };
-        document.getElementById("msg").textContent = "Not found";
       };//for
+      document.getElementById("msg").textContent = "Not found";
     };//renameGen()
 
     function setHrPerDay() {
