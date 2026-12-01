@@ -135,7 +135,7 @@
 
     function showTable() {
       //headerStart
-      let rows = "<tr> <th>Generator</th> <th>Site</th> <th>Running Hr</th> <th>Next PM</th> <th>Days left</th> <th>Status</th> <th>Pending</th> <th>Last PM</th> <th></th> <th></th> <th></th> <th></th> <th></th> <th></th> <th></th> <th></th> </tr>";
+      let rows = "<tr> <th>Generator</th> <th>Site</th> <th>Running Hr</th> <th>Next PM</th> <th>Days left</th> <th>Status</th> <th>Pending</th> <th>Last PM</th> <th></th> <th></th> <th></th> <th></th> <th></th> <th></th> <th></th> <th></th> <th></th> </tr>";
       //headerEnd
       let over = 0;
       let dueNow = 0;
@@ -210,6 +210,7 @@
         rows = rows + "<td><button onclick='hrRow(" + i + ")'>Hr</button></td>";
         rows = rows + "<td><button onclick='pendRow(" + i + ")'>Pend</button></td>";
         rows = rows + "<td><button onclick='siteRow(" + i + ")'>Site</button></td>";
+        rows = rows + "<td><button onclick='renRow(" + i + ")'>Ren</button></td>";
 
         rows = rows + "</tr>";
         //rowsEnd
@@ -384,6 +385,26 @@
       document.getElementById("msg").textContent = gens[i].name + " site: " + site;
       document.getElementById("siteBox").value = "";
     };//siteRow(i)
+
+    function renRow(i) {
+      let name = gens[i].name;
+      let newName = document.getElementById("newNameBox").value.toUpperCase();
+      if (newName === "") {
+        document.getElementById("msg").textContent = "Write new name";
+        return;
+      };
+      for (let j = 0; j < gens.length; j++) {
+        if (gens[i].name === newName) {
+          document.getElementById("msg").textContent = gens[i].name + " already in list";
+          return;
+        };
+      };//for
+      gens[i].name = newName;
+      localStorage.setItem("pmTable", JSON.stringify(gens));
+      showTable();
+      document.getElementById("msg").textContent = name + " renamed to " + newName;
+      document.getElementById("newNameBox").value = "";
+    };//renRow(i)
 
     function clearRow(i) {
       let name = gens[i].name;
