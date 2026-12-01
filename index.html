@@ -42,6 +42,12 @@
       display: inline-block;
       width: 90px;
     }
+
+    td button {
+      font-size: 11px;
+      padding: 1px;
+      margin: 1px;
+    }
   </style>
 </head>
 
@@ -201,8 +207,8 @@
         };
         rows = rows + "<td>" + lastPm + "</td>";
 
-        rows = rows + "<td><button onclick='deleteGen(" + i + ")'>delete</button></td>";
-        rows = rows + "<td><button onclick='clearRow(" + i + ")'>clear</button></td>";
+        rows = rows + "<td><button onclick='deleteGen(" + i + ")'>Del</button></td>";
+        rows = rows + "<td><button onclick='clearRow(" + i + ")'>Clr</button></td>";
         rows = rows + "<td><button onclick='waText(" + i + ")'>WA</button></td>";
         rows = rows + "<td><button onclick='partsList(" + i + ")'>Parts</button></td>";
         rows = rows + "<td><button onclick='pmRow(" + i + ")'>PM</button></td>";
@@ -499,7 +505,6 @@
       document.getElementById("msg").textContent = "Next PM: " + gens[bestI].name + ", " + getPmStatus(gens[bestI]);
     };//nextJob()
 
-    //pendingList()
     function pendingList() {
       let count = 0;
       let list = "";
@@ -514,8 +519,7 @@
         return;
       };
       document.getElementById("msg").textContent = "Pending ( " + count + " ): " + list;
-    };
-    //pendingList()
+    };//pendingList()
 
     function mostPm() {
       let bestI = 0;
@@ -612,14 +616,12 @@
       document.getElementById("msg").textContent = "Showing urgent only";
     };//showUrgentGen()
 
-    //showOverGen()
     function showOverGen() {
       showMode = "over";
       showTable();
       document.getElementById("msg").textContent = "Showing over only";
 
-    };
-    //showOverGen()
+    };//showOverGen()
 
     function showAllGen() {
       showMode = "all";
