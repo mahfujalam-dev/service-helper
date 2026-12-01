@@ -601,6 +601,9 @@
         return;
       };
       document.getElementById("msg").textContent = "Today " + today + " (" + count + "): " + list;
+      let text = today + " (" + count + "): " + list;
+      document.getElementById("msg").textContent = text + " (copied)";
+      navigator.clipboard.writeText(text);
     };//todayPm()
 
     function clearBoxes() {
