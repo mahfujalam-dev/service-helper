@@ -62,10 +62,8 @@
   <div class="row"> <!-- 2 (generator-এর কাজ) -->
     <b>Generator</b>
     <button onclick="addGen()">Add</button>
-    <button onclick="updateGen()">Update</button>
     <button onclick="findGen()">Find</button>
     <button onclick="searchGen()">Search</button>
-    <button onclick="savePending()">Save pending</button>
     <button onclick="changeSite()">Change Site</button>
     <button onclick="renameGen()">Rename</button>
     <button onclick="clearBoxes()">Clear boxes</button>
@@ -138,7 +136,7 @@
 
     function showTable() {
       //headerStart
-      let rows = "<tr> <th>Generator</th> <th>Site</th> <th>Running Hr</th> <th>Next PM</th> <th>Days left</th> <th>Status</th> <th>Pending</th> <th>Last PM</th> <th></th> <th></th> <th></th> <th></th> <th></th> <th></th> </tr>";
+      let rows = "<tr> <th>Generator</th> <th>Site</th> <th>Running Hr</th> <th>Next PM</th> <th>Days left</th> <th>Status</th> <th>Pending</th> <th>Last PM</th> <th></th> <th></th> <th></th> <th></th> <th></th> <th></th> <th></th> </tr>";
       //headerEnd
       let over = 0;
       let dueNow = 0;
@@ -211,6 +209,7 @@
         rows = rows + "<td><button onclick='partsList(" + i + ")'>Parts</button></td>";
         rows = rows + "<td><button onclick='pmRow(" + i + ")'>PM</button></td>";
         rows = rows + "<td><button onclick='hrRow(" + i + ")'>Hr</button></td>";
+        rows = rows + "<td><button onclick='pendRow(" + i + ")'>Pend</button></td>";
 
         rows = rows + "</tr>";
         //rowsEnd
@@ -270,30 +269,6 @@
 
     };//addGen()
 
-    function updateGen() {
-      let name = document.getElementById("nameBox").value.toUpperCase();
-      let runningHr = document.getElementById("runBox").value;
-      if (name === "") {
-        document.getElementById("msg").textContent = "Please write generator name";
-        return;
-      };
-      if (runningHr === "") {
-        document.getElementById("msg").textContent = "Please write running hours";
-        return;
-      };
-      for (let i = 0; i < gens.length; i++) {
-        if (name === gens[i].name) {
-          gens[i].runningHr = Number(document.getElementById("runBox").value);
-          localStorage.setItem("pmTable", JSON.stringify(gens));
-          //gens-কে text বানাও, আর localStorage-এ pmTable নামে রেখে দাও
-          showTable();
-          document.getElementById("msg").textContent = name + " updated";
-          return;
-        };
-      };// for
-      document.getElementById("msg").textContent = "Not found";
-    };//updateGen()
-
     function deleteGen(i) {
       let name = gens[i].name;
       if (confirm("delete " + name + "?") === false) {
@@ -350,32 +325,6 @@
       document.getElementById("msg").textContent = "Found " + count + ": " + list;
     };//searchGen()
 
-    function savePending() {
-      let name = document.getElementById("nameBox").value.toUpperCase();
-      let pendingNameBox = document.getElementById("pendingBox").value;
-      if (name === "") {
-        document.getElementById("msg").textContent = "Please write generator name";
-        return;
-      };
-      if (pendingNameBox === "") {
-        document.getElementById("msg").textContent = "Please write pending items";
-        return;
-      };
-      for (let i = 0; i < gens.length; i++) {
-        if (name === gens[i].name) {
-          gens[i].pending = document.getElementById("pendingBox").value;
-          localStorage.setItem("pmTable", JSON.stringify(gens));
-          //gens-কে text বানাও, আর localStorage-এ pmTable নামে রেখে দাও
-          showTable();
-          document.getElementById("msg").textContent = name + " pending saved";
-          document.getElementById("nameBox").value = "";
-          document.getElementById("pendingBox").value = "";
-          return;
-        };
-      };//for
-      document.getElementById("msg").textContent = "Not found";
-    };//savePending()
-
     function pmRow(i) {
       let runningHr = document.getElementById("runBox").value;
       if (runningHr === "") {
@@ -409,6 +358,19 @@
       document.getElementById("msg").textContent = gens[i].name + " running hr: " + gens[i].runningHr;
       document.getElementById("runBox").value = "";
     };//hrRow(i)
+
+    function pendRow(i) {
+      let pending = document.getElementById("pendingBox").value;
+      if (pending === "") {
+        document.getElementById("msg").textContent = "Write pending items";
+        return;
+      };
+      gens[i].pending = pending;
+      localStorage.setItem("pmTable", JSON.stringify(gens));
+      showTable();
+      document.getElementById("msg").textContent = gens[i].name + " pending saved";
+      document.getElementById("pendingBox").value = "";
+    };//pendRow(i)
 
     function clearRow(i) {
       let name = gens[i].name;
