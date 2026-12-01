@@ -45,7 +45,7 @@
 
     td button {
       font-size: 11px;
-      padding: 1px;
+      padding: 1px 4px;
       margin: 1px;
     }
   </style>
@@ -91,6 +91,7 @@
     <button onclick="mostPm()">Most PMs</button>
     <button onclick="noPmList()">No PM yet</button>
     <button onclick="siteUrgent()">Site urgent</button>
+    <button onclick="todayPm()">Today</button>
   </div>
 
   <div class="row"> <!-- 5 (setting) -->
@@ -582,6 +583,23 @@
       };
       document.getElementById("msg").textContent = "Urgent at " + site + " (" + count + "): " + list;
     };//siteUrgent()
+
+    function todayPm() {
+      let today = new Date().toLocaleDateString("en-GB");
+      let count = 0;
+      let list = "";
+      for (let i = 0; i < gens.length; i++) {
+        if (gens[i].lastPm === today) {
+          count = count + 1;
+          list = list + gens[i].name + " "
+        };
+      };//for
+      if (count === 0) {
+        document.getElementById("msg").textContent = "No PM today";
+        return;
+      };
+      document.getElementById("msg").textContent = "Today " + today + " (" + count + "): " + list;
+    };//todayPm()
 
     function clearBoxes() {
       document.getElementById("nameBox").value = "";
