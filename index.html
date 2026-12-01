@@ -91,7 +91,7 @@
     <button onclick="mostPm()">Most PMs</button>
     <button onclick="noPmList()">No PM yet</button>
     <button onclick="siteUrgent()">Site urgent</button>
-    <button onclick="todayPm()">Today</button>
+    <button onclick="todayPm()">Today PM</button>
   </div>
 
   <div class="row"> <!-- 5 (setting) -->
@@ -425,15 +425,16 @@
       let name = gens[i].name;
       let site = gens[i].site;
       let today = new Date().toLocaleDateString("en-GB");
-      if (site === undefined) {
-        document.getElementById("msg").textContent = name + ", service done on " + today + ".";
-        return;
-      } else if (site === "") {
-        document.getElementById("msg").textContent = name + ", service done on " + today + ".";
-        return;
-      } else {
-        document.getElementById("msg").textContent = name + ", service done on " + today + ". Site: " + site + ".";
+      let text = name + " service done on " + today + ".";
+      if (site !== undefined && site !== "") {
+        text = text + " Site: " + site + ".";
+        text = text + " Next PM: " + gens[i].nextPmHr + " hr.";
       };
+      let pending = gens[i].pending;
+      if (pending !== undefined && pending !== "") {
+        text = text + " Pending: " + pending + ".";
+      };
+      document.getElementById("msg").textContent = text;
     };//waText()
 
     function partsList(i) {
@@ -591,7 +592,7 @@
       for (let i = 0; i < gens.length; i++) {
         if (gens[i].lastPm === today) {
           count = count + 1;
-          list = list + gens[i].name + " "
+          list = list + gens[i].name + " ";
         };
       };//for
       if (count === 0) {
