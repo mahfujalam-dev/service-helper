@@ -422,16 +422,15 @@
       gens[i].nextPmHr = Number(runningHr) + 250;
       let today = new Date().toLocaleDateString("en-GB");
       gens[i].lastPm = today;
-      let pmCount = 0;
-      if (pmCount === undefined) {
-        pmCount = 1;
+      if (gens[i].pmCount === undefined) {
+        gens[i].pmCount = 1;
       } else {
-        pmCount = pmCount + 1;
-        localStorage.setItem("pmTable", JSON.stringify(gens));
-        showTable();
-        document.getElementById("msg").textContent = gens[i].name + " PM done, next PM at " + gens[i].nextPmHr;
-        document.getElementById("runBox").value = "";
+        gens[i].pmCount = gens[i].pmCount + 1;
       };
+      localStorage.setItem("pmTable", JSON.stringify(gens));
+      showTable();
+      document.getElementById("msg").textContent = gens[i].name + " PM done, next PM at " + gens[i].nextPmHr;
+      document.getElementById("runBox").value = "";
     };//pmRow()
 
     function clearPending() {
