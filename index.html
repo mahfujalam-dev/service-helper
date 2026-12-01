@@ -64,7 +64,6 @@
     <button onclick="addGen()">Add</button>
     <button onclick="findGen()">Find</button>
     <button onclick="searchGen()">Search</button>
-    <button onclick="changeSite()">Change Site</button>
     <button onclick="renameGen()">Rename</button>
     <button onclick="clearBoxes()">Clear boxes</button>
   </div>
@@ -136,7 +135,7 @@
 
     function showTable() {
       //headerStart
-      let rows = "<tr> <th>Generator</th> <th>Site</th> <th>Running Hr</th> <th>Next PM</th> <th>Days left</th> <th>Status</th> <th>Pending</th> <th>Last PM</th> <th></th> <th></th> <th></th> <th></th> <th></th> <th></th> <th></th> </tr>";
+      let rows = "<tr> <th>Generator</th> <th>Site</th> <th>Running Hr</th> <th>Next PM</th> <th>Days left</th> <th>Status</th> <th>Pending</th> <th>Last PM</th> <th></th> <th></th> <th></th> <th></th> <th></th> <th></th> <th></th> <th></th> </tr>";
       //headerEnd
       let over = 0;
       let dueNow = 0;
@@ -210,6 +209,7 @@
         rows = rows + "<td><button onclick='pmRow(" + i + ")'>PM</button></td>";
         rows = rows + "<td><button onclick='hrRow(" + i + ")'>Hr</button></td>";
         rows = rows + "<td><button onclick='pendRow(" + i + ")'>Pend</button></td>";
+        rows = rows + "<td><button onclick='siteRow(" + i + ")'>Site</button></td>";
 
         rows = rows + "</tr>";
         //rowsEnd
@@ -371,6 +371,19 @@
       document.getElementById("msg").textContent = gens[i].name + " pending saved";
       document.getElementById("pendingBox").value = "";
     };//pendRow(i)
+
+    function siteRow(i) {
+      let site = document.getElementById("siteBox").value;
+      if (site === "") {
+        document.getElementById("msg").textContent = "Write site name";
+        return;
+      };
+      gens[i].site = site;
+      localStorage.setItem("pmTable", JSON.stringify(gens));
+      showTable();
+      document.getElementById("msg").textContent = gens[i].name + " site: " + site;
+      document.getElementById("siteBox").value = "";
+    };//siteRow(i)
 
     function clearRow(i) {
       let name = gens[i].name;
@@ -546,33 +559,6 @@
       document.getElementById("msg").textContent = "Urgent at " + site + " (" + count + "): " + list;
     };//siteUrgent()
 
-    //changeSite()
-    function changeSite() {
-      let name = document.getElementById("nameBox").value.toUpperCase();
-      let site = document.getElementById("siteBox").value;
-      if (name === "") {
-        document.getElementById("msg").textContent = "Write generator name";
-        return;
-      };
-      if (site === "") {
-        document.getElementById("msg").textContent = "Write site name";
-        return;
-      };
-      for (let i = 0; i < gens.length; i++) {
-        if (gens[i].name === name) {
-          gens[i].site = site;
-          localStorage.setItem("pmTable", JSON.stringify(gens));
-          //gens-কে text বানাও, আর localStorage-এ pmTable নামে রেখে দাও
-          showTable();
-          document.getElementById("msg").textContent = name + " site: " + site;
-          document.getElementById("nameBox").value = "";
-          document.getElementById("siteBox").value = "";
-          return;
-        };
-      };//for
-      document.getElementById("msg").textContent = "Not found";
-    };
-    //changeSite()
     function renameGen() {
       let name = document.getElementById("nameBox").value.toUpperCase();
       let newName = document.getElementById("newNameBox").value.toUpperCase();
