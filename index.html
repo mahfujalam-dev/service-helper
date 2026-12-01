@@ -66,8 +66,6 @@
     <button onclick="findGen()">Find</button>
     <button onclick="searchGen()">Search</button>
     <button onclick="savePending()">Save pending</button>
-    <button onclick="pmDone()">PM done</button>
-    <button onclick="clearPending()">Clear Pending</button>
     <button onclick="changeSite()">Change Site</button>
     <button onclick="renameGen()">Rename</button>
     <button onclick="clearBoxes()">Clear boxes</button>
@@ -377,41 +375,6 @@
       document.getElementById("msg").textContent = "Not found";
     };//savePending()
 
-    //pmDone()
-    function pmDone() {
-      let name = document.getElementById("nameBox").value.toUpperCase();
-      let runBox = document.getElementById("runBox").value;
-      if (name === "") {
-        document.getElementById("msg").textContent = "Please write generator name";
-        return;
-      };
-      if (runBox === "") {
-        document.getElementById("msg").textContent = "Please write running hours";
-        return;
-      };
-      for (let i = 0; i < gens.length; i++) {
-        if (name === gens[i].name) {
-          gens[i].runningHr = Number(document.getElementById("runBox").value);
-          gens[i].nextPmHr = Number(document.getElementById("runBox").value) + 250;
-          let today = new Date().toLocaleDateString("en-GB");
-          gens[i].lastPm = today;
-          if (gens[i].pmCount === undefined) {
-            gens[i].pmCount = 1;
-          } else {
-            gens[i].pmCount = gens[i].pmCount + 1;
-          };
-          localStorage.setItem("pmTable", JSON.stringify(gens));
-          //gens-কে text বানাও, আর localStorage-এ pmTable নামে রেখে দাও
-          showTable();
-          document.getElementById("msg").textContent = name + " PM done, next PM at " + gens[i].nextPmHr;
-          document.getElementById("nameBox").value = "";
-          document.getElementById("runBox").value = "";
-          return;
-        };
-      };// for
-      document.getElementById("msg").textContent = "Not found";
-    };//pmDone()
-
     function pmRow(i) {
       let runningHr = document.getElementById("runBox").value;
       if (runningHr === "") {
@@ -432,26 +395,6 @@
       document.getElementById("msg").textContent = gens[i].name + " PM done, next PM at " + gens[i].nextPmHr;
       document.getElementById("runBox").value = "";
     };//pmRow()
-
-    function clearPending() {
-      let name = document.getElementById("nameBox").value.toUpperCase();
-      if (name === "") {
-        document.getElementById("msg").textContent = "Please write generator name";
-        return;
-      };
-      for (let i = 0; i < gens.length; i++) {
-        if (name === gens[i].name) {
-          gens[i].pending = "";
-          localStorage.setItem("pmTable", JSON.stringify(gens));
-          //gens-কে text বানাও, আর localStorage-এ pmTable নামে রেখে দাও
-          showTable();
-          document.getElementById("msg").textContent = name + " pending cleared";
-          document.getElementById("nameBox").value = "";
-          return;
-        };
-      };// for
-      document.getElementById("msg").textContent = "Not found";
-    };//clearPending()
 
     function clearRow(i) {
       let name = gens[i].name;
