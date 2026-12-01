@@ -64,7 +64,6 @@
     <button onclick="addGen()">Add</button>
     <button onclick="findGen()">Find</button>
     <button onclick="searchGen()">Search</button>
-    <button onclick="renameGen()">Rename</button>
     <button onclick="clearBoxes()">Clear boxes</button>
   </div>
 
@@ -579,37 +578,6 @@
       };
       document.getElementById("msg").textContent = "Urgent at " + site + " (" + count + "): " + list;
     };//siteUrgent()
-
-    function renameGen() {
-      let name = document.getElementById("nameBox").value.toUpperCase();
-      let newName = document.getElementById("newNameBox").value.toUpperCase();
-      if (name === "") {
-        document.getElementById("msg").textContent = "Write generator name";
-        return;
-      };
-      if (newName === "") {
-        document.getElementById("msg").textContent = "Write new name";
-        return;
-      };
-      for (let i = 0; i < gens.length; i++) {
-        if (newName === gens[i].name) {
-          document.getElementById("msg").textContent = newName + " already in list";
-          return;
-        };
-      }//for
-      for (let i = 0; i < gens.length; i++) {
-        if (gens[i].name === name) {
-          gens[i].name = newName;
-          localStorage.setItem("pmTable", JSON.stringify(gens));
-          showTable();
-          document.getElementById("msg").textContent = name + " renamed to " + newName;
-          document.getElementById("nameBox").value = "";
-          document.getElementById("newNameBox").value = "";
-          return;
-        };
-      };//for
-      document.getElementById("msg").textContent = "Not found";
-    };//renameGen()
 
     function clearBoxes() {
       document.getElementById("nameBox").value = "";
