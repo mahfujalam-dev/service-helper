@@ -654,13 +654,14 @@
         document.getElementById("msg").textContent = "Wrong backup text";
         return;
       };
-      let ok = confirm("Replace all data?");
+      let ok = confirm("Replace " + gens.length + " gens with " + list.length + " gens?");
       if (ok === false) {
         return;
       };
       gens = list;
       localStorage.setItem("pmTable", JSON.stringify(gens));
       showTable();
+      document.getElementById("restoreBox").value = "";
       document.getElementById("msg").textContent = "Restored: " + gens.length + " gens";
     };//restoreData()
 
