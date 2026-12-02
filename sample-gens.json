@@ -1,0 +1,7 @@
+[
+  { "name": "S01", "runningHr": 1200, "nextPmHr": 1250, "pending": "", "site": "Site A" },
+  { "name": "S02", "runningHr": 2010, "nextPmHr": 2000, "pending": "Top hose", "site": "Site A" },
+  { "name": "S03", "runningHr": 500, "nextPmHr": 500, "pending": "", "site": "Site B" },
+  { "name": "S04", "runningHr": 3100, "nextPmHr": 3350, "pending": "Battery", "site": "Site B" },
+  { "name": "S05", "runningHr": 800, "nextPmHr": 1050, "pending": "", "site": "Site C" }
+]
