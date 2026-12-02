@@ -115,10 +115,11 @@
       gens = [];
       fetch("sample-gens.json")
         .then(function (res) { return res.json(); })
-        .then(function (data) { pmParts = data.pm; });
-      gens = data;
-      showTable();
-      document.getElementById("msg").textContent = "Sample data loaded: " + gens.length + " gens";
+        .then(function (data) {
+          gens = data;
+          showTable();
+          document.getElementById("msg").textContent = "Sample data loaded: " + gens.length + " gens";
+        });
     };
     let hrPerDay = 10;
     let saveHr = localStorage.getItem("hrPerDay");
