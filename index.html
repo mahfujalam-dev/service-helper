@@ -136,6 +136,7 @@
     let siteFilter = "";
 
     let pmParts = "O, OF, DF";
+    let lastTemp = "";
     fetch("parts.json")
       .then(function (res) { return res.json(); })
       .then(function (data) { pmParts = data.pm; })
@@ -250,6 +251,8 @@
       document.getElementById("summary").textContent = "Over: " + over + " | Due now: " + dueNow + " | Soon: " + soon + " | Pending: " + pendingCount;
     };//showTable()
     showTable();
+    showTemp();
+
 
     function addGen() {
       let name = document.getElementById("nameBox").value.toUpperCase();
@@ -450,6 +453,9 @@
       let pending = gens[i].pending;
       if (pending !== undefined && pending !== "") {
         text = text + " Pending: " + pending + ".";
+      };
+      if (lastTemp !== "") {
+        text = text + " Temp: " + lastTemp + " °C.";
       };
       document.getElementById("msg").textContent = text + " (copied)";
       navigator.clipboard.writeText(text);
@@ -707,6 +713,7 @@
         })
         .then(function (data) {
           let temp = data.current.temperature_2m;
+          lastTemp = temp;
           let hum = data.current.relative_humidity_2m;
           let text = "Abu Dhabi now: " + temp + " °C, humidity " + hum + "%";
           if (temp >= 40) {
