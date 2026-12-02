@@ -647,11 +647,18 @@
         document.getElementById("msg").textContent = "Paste backup first";
         return;
       };
+      let list;
+      try {
+        list = JSON.parse(text);
+      } catch (err) {
+        document.getElementById("msg").textContent = "Wrong backup text";
+        return;
+      };
       let ok = confirm("Replace all data?");
       if (ok === false) {
         return;
       };
-      gens = JSON.parse(text)
+      gens = list;
       localStorage.setItem("pmTable", JSON.stringify(gens));
       showTable();
       document.getElementById("msg").textContent = "Restored: " + gens.length + " gens";
