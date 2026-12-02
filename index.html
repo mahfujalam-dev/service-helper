@@ -119,6 +119,9 @@
           gens = data;
           showTable();
           document.getElementById("msg").textContent = "Sample data loaded: " + gens.length + " gens";
+        })
+        .catch(function (err) {
+          document.getElementById("msg").textContent = "Sample file not loaded";
         });
     };
     let hrPerDay = 10;
@@ -133,7 +136,10 @@
     let pmParts = "O, OF, DF";
     fetch("parts.json")
       .then(function (res) { return res.json(); })
-      .then(function (data) { pmParts = data.pm; });
+      .then(function (data) { pmParts = data.pm; })
+      .catch(function (err) {
+        document.getElementById("msg").textContent = "Parts file not loaded, using default";
+      });
 
     function getPmStatus(gen) {
       let hrLeft = gen.nextPmHr - gen.runningHr;
