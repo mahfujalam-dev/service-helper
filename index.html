@@ -708,7 +708,11 @@
         .then(function (data) {
           let temp = data.current.temperature_2m;
           let hum = data.current.relative_humidity_2m;
-          document.getElementById("msg").textContent = "Abu Dhabi now: " + temp + " °C, humidity " + hum + "%";
+          let text = "Abu Dhabi now: " + temp + " °C, humidity " + hum + "%";
+          if (temp >= 40) {
+            text = text + ". HOT: check radiator & coolant";
+          };
+          document.getElementById("msg").textContent = text;
         })
         .catch(function (err) {
           document.getElementById("msg").textContent = "Temp not loaded (no internet?)";
