@@ -701,13 +701,14 @@
 
     function showTemp() {
       document.getElementById("msg").textContent = "Loading temp...";
-      fetch("https://api.open-meteo.com/v1/forecast?latitude=24.45&longitude=54.38&current=temperature_2m")
+      fetch("https://api.open-meteo.com/v1/forecast?latitude=24.45&longitude=54.38&current=temperature_2m,relative_humidity_2m")
         .then(function (res) {
           return res.json();
         })
         .then(function (data) {
           let temp = data.current.temperature_2m;
-          document.getElementById("msg").textContent = "Abu Dhabi now: " + temp + " °C";
+          let hum = data.current.relative_humidity_2m;
+          document.getElementById("msg").textContent = "Abu Dhabi now: " + temp + " °C, humidity " + hum + "%";
         })
         .catch(function (err) {
           document.getElementById("msg").textContent = "Temp not loaded (no internet?)";
