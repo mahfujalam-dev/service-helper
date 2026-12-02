@@ -101,6 +101,7 @@
     <button onclick="backupData()">Backup</button>
     <input id="restoreBox" placeholder="Paste backup">
     <button onclick="restoreData()">Restore</button>
+    <button onclick="loadSample()">Load sample</button>
   </div>
 
   <p id="msg"></p>
@@ -676,6 +677,26 @@
       document.getElementById("restoreBox").value = "";
       document.getElementById("msg").textContent = "Restored: " + gens.length + " gens";
     };//restoreData()
+
+    function loadSample() {
+      let ok = confirm("Replace " + gens.length + " gens with sample?");
+      if (ok === false) {
+        return;
+      };
+      fetch("sample-gens.json")
+        .then(function (res) {
+          return res.json()
+        })
+        .then(function (data) {
+          gens = data;
+          localStorage.setItem("pmTable", JSON.stringify(gens));
+          showTable();
+          document.getElementById("msg").textContent = "Sample loaded: " + gens.length + " gens";
+        })
+        .catch(function (err) {
+          document.getElementById("msg").textContent = "Sample file not loaded";
+        });
+    };//loadSample()
 
     function showUrgentGen() {
       showMode = "urgent";
