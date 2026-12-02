@@ -98,6 +98,7 @@
     <b>Setting</b>
     <input id="hrDayBox" type="number" placeholder="Hr per day">
     <button onclick="setHrPerDay()">Set hr/day</button>
+    <button onclick="backupData()">Backup</button>
   </div>
 
   <p id="msg"></p>
@@ -600,8 +601,7 @@
         document.getElementById("msg").textContent = "No PM today";
         return;
       };
-      document.getElementById("msg").textContent = "Today " + today + " (" + count + "): " + list;
-      let text = today + " (" + count + "): " + list;
+      let text = "Today " + today + " (" + count + "): " + list;
       document.getElementById("msg").textContent = text + " (copied)";
       navigator.clipboard.writeText(text);
     };//todayPm()
@@ -632,6 +632,12 @@
       document.getElementById("msg").textContent = "Hr per day set to " + hrPerDay;
       document.getElementById("hrDayBox").value = "";
     };//setHrPerDay()
+
+    function backupData() {
+      let text = JSON.stringify(gens);
+      navigator.clipboard.writeText(text);
+      document.getElementById("msg").textContent = "Backup copied: " + gens.length + " gens";
+    };//backupData()
 
     function showUrgentGen() {
       showMode = "urgent";
