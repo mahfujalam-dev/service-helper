@@ -125,9 +125,12 @@
     };
 
     let showMode = "all";
-
     let siteFilter = "";
 
+    let pmParts = "O, OF, DF";
+    fetch("parts.json")
+      .then(function (res) { return res.json(); })
+      .then(function (data) { pmParts = data.pm; });
 
     function getPmStatus(gen) {
       let hrLeft = gen.nextPmHr - gen.runningHr;
@@ -443,7 +446,7 @@
 
     function partsList(i) {
       let name = gens[i].name;
-      let parts = "O, OF, DF";
+      let parts = pmParts;
       let pending = gens[i].pending;
       if (pending !== undefined && pending !== "") {
         parts = parts + " + " + pending;
