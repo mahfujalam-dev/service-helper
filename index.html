@@ -99,6 +99,8 @@
     <input id="hrDayBox" type="number" placeholder="Hr per day">
     <button onclick="setHrPerDay()">Set hr/day</button>
     <button onclick="backupData()">Backup</button>
+    <input id="restoreBox" placeholder="Paste backup">
+    <button onclick="restoreData()">Restore</button>
   </div>
 
   <p id="msg"></p>
@@ -638,6 +640,22 @@
       navigator.clipboard.writeText(text);
       document.getElementById("msg").textContent = "Backup copied: " + gens.length + " gens";
     };//backupData()
+
+    function restoreData() {
+      let text = document.getElementById("restoreBox").value;
+      if (text === "") {
+        document.getElementById("msg").textContent = "Paste backup first";
+        return;
+      };
+      let ok = confirm("Replace all data?");
+      if (ok === false) {
+        return;
+      };
+      gens = JSON.parse(text)
+      localStorage.setItem("pmTable", JSON.stringify(gens));
+      showTable();
+      document.getElementById("msg").textContent = "Restored: " + gens.length + " gens";
+    };//restoreData()
 
     function showUrgentGen() {
       showMode = "urgent";
