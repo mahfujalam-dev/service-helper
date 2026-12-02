@@ -92,6 +92,7 @@
     <button onclick="noPmList()">No PM yet</button>
     <button onclick="siteUrgent()">Site urgent</button>
     <button onclick="todayPm()">Today PM</button>
+    <button onclick="showTemp()">Temp</button>
   </div>
 
   <div class="row"> <!-- 5 (setting) -->
@@ -697,6 +698,21 @@
           document.getElementById("msg").textContent = "Sample file not loaded";
         });
     };//loadSample()
+
+    function showTemp() {
+      document.getElementById("msg").textContent = "Loading temp...";
+      fetch("https://api.open-meteo.com/v1/forecast?latitude=24.45&longitude=54.38&current=temperature_2m")
+        .then(function (res) {
+          return res.json();
+        })
+        .then(function (data) {
+          let temp = data.current.temperature_2m;
+          document.getElementById("msg").textContent = "Abu Dhabi now: " + temp + " °C";
+        })
+        .catch(function (err) {
+          document.getElementById("msg").textContent = "Temp not loaded (no internet?)";
+        });
+    };//showTemp()
 
     function showUrgentGen() {
       showMode = "urgent";
