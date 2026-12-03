@@ -625,6 +625,10 @@
       };
       let text = "Today " + today + " (" + count + "): " + list;
       document.getElementById("msg").textContent = text + " (copied)";
+      if (lastTemp !== "") {
+        text = text + " Temp: " + lastTemp + " °C.";
+      };
+      document.getElementById("msg").textContent = text;
       navigator.clipboard.writeText(text);
     };//todayPm()
 
